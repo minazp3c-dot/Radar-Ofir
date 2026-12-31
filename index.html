@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10121f);--ink:light-dark(#14141a,#f3f2f7);--mut:light-dark(#55555f,#b3b4c4);--line:light-dark(#d9d9e0,#33364d);--field:light-dark(#fff,#1a1d30);--cob:#1d35c9;--pink:#ffc9dc;--red:#ff4b2b;--link:light-dark(#1d35c9,#a9b6ff);--warn:light-dark(#c42a0d,#ff8a72)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f5f5f5);--mut:light-dark(#555,#d5d5d5);--line:light-dark(#d5d5d5,#444);--field:light-dark(#fff,#1f1f1f);--cob:#0000ff;--ouro:#ffd700;--red:#ff0000;--link:light-dark(#0000ff,#ffd700);--warn:light-dark(#5d1113,#ffb6c1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -22,7 +22,7 @@ select,input,textarea{background:var(--field);border:1px solid var(--mut);border
 .hero{background:var(--cob);color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(38px,6vw,52px)}.hero .lead{margin-top:14px;max-width:44ch;font-size:17px}
 .brand{font-weight:700;margin-bottom:22px}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}.nums b{display:block;font:400 clamp(28px,4.4vw,42px)/1.1 Anton,Impact,sans-serif;color:var(--pink)}.nums span{font-size:14px;line-height:1.3;display:block}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}.nums b{display:block;font:400 clamp(28px,4.4vw,42px)/1.1 Anton,Impact,sans-serif;color:var(--ouro)}.nums span{font-size:14px;line-height:1.3;display:block}
 #disc{width:100%;max-width:540px;display:block;margin:auto}#disc text{font-family:Archivo,sans-serif}
 .blip{cursor:pointer}.blip:focus{outline:none}.blip:focus .dot,.blip:hover .dot{stroke:#fff;stroke-width:4}
 .cap{font-size:14px;text-align:center;margin-top:8px}
@@ -39,7 +39,7 @@ select,input,textarea{background:var(--field);border:1px solid var(--mut);border
 .filt{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:22px 0 12px}.filt label,.ed label{font-size:14px;font-weight:600;display:grid;gap:5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--mut);background:none;font-weight:600;font-size:15px}.chips [aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
 #count{margin:20px 0 4px;color:var(--mut);font-size:15px}
-.op{display:grid;grid-template-columns:118px minmax(0,1fr) 230px;gap:22px;padding:24px 0;border-top:1px solid var(--line)}.op.on{background:linear-gradient(var(--pink),var(--pink)) left/6px 100% no-repeat;padding-left:18px}
+.op{display:grid;grid-template-columns:118px minmax(0,1fr) 230px;gap:22px;padding:24px 0;border-top:1px solid var(--line)}.op.on{background:linear-gradient(var(--ouro),var(--ouro)) left/6px 100% no-repeat;padding-left:18px}
 .dt b{display:block;font:400 34px/1.1 Anton,Impact,sans-serif}.dt span{font-size:14px;color:var(--mut);display:block}.dt .hot{color:var(--warn);font-weight:700}
 .op h3{margin:0;font-size:20px;line-height:1.25}.op .org{color:var(--mut);font-size:15px;margin:2px 0 8px}.op .why{margin-top:8px;font-size:15px}.op .why b{font-weight:700}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.act .go{background:var(--cob);border-color:var(--cob);color:#fff}
@@ -55,11 +55,11 @@ select,input,textarea{background:var(--field);border:1px solid var(--mut);border
 </div></main>
 
 <style>
-.docs{background:var(--pink);color:#14141a;color-scheme:light}.docs .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,5vw,64px)}
+.docs{background:var(--ouro);color:#5d1113;color-scheme:light}.docs .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,5vw,64px)}
 .docs .lead{margin-top:12px;max-width:42ch}.docs ul{list-style:none;margin:0;padding:0}.docs li{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #14141a55}
-.docs li label:first-child{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600}.docs input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:#1d35c9}.docs input[type=date]{background:#fff;border-color:#14141a;color:#14141a}.docs .v{font-size:14px}
+.docs li label:first-child{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600}.docs input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:#008000}.docs input[type=date]{background:#fff;border-color:#14141a;color:#14141a}.docs .v{font-size:14px}
 #dsum{font:400 clamp(40px,7vw,64px)/1.1 Anton,Impact,sans-serif;margin-top:20px}
-.how ul{padding-left:20px;max-width:68ch;margin:14px 0 0}.how li{margin:8px 0}a{color:var(--link)}
+.how{background:#2a6332;color:#fff}.how a{color:#ffd700}.how ul{padding-left:20px;max-width:68ch;margin:14px 0 0}.how li{margin:8px 0}a{color:var(--link)}
 #toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#14141a;color:#fff;padding:12px 18px;border-radius:6px;max-width:90vw}
 @media(max-width:760px){.docs .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.docs li{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -70,7 +70,7 @@ select,input,textarea{background:var(--field);border:1px solid var(--mut);border
 <li>Credenciar não garante show. A prefeitura chama conforme a agenda de eventos.</li>
 <li>Quando o edital fala em artistas locais e regionais, pergunte se aceitam gente de fora antes de juntar papel.</li>
 <li>As observações desta página vêm do resumo publicado, não da leitura completa do edital. Leia o PDF no link oficial.</li>
-</ul><p style="margin-top:18px;font-size:15px;color:var(--mut)">Atualizado em <span id="quando"></span>. Fontes: <a href="https://pncp.gov.br/app/editais">Portal Nacional de Contratações Públicas</a>, <a href="https://www.brblaw.com.br/novos-editais-culturais-com-inscricoes-abertas-confira-108/">BRB Law</a> e <a href="https://rapnanet.com.br/edital-hip-hop-mato-grosso-2027/">Rap na Net</a>. A busca no PNCP roda todo dia. Os editais de fomento são incluídos à mão. Andamento, anotações e documentos ficam só neste aparelho.</p></div></section>
+</ul><p style="margin-top:18px;font-size:15px">Atualizado em <span id="quando"></span>. Fontes: <a href="https://pncp.gov.br/app/editais">Portal Nacional de Contratações Públicas</a>, <a href="https://www.brblaw.com.br/novos-editais-culturais-com-inscricoes-abertas-confira-108/">BRB Law</a> e <a href="https://rapnanet.com.br/edital-hip-hop-mato-grosso-2027/">Rap na Net</a>. A busca no PNCP roda todo dia. Os editais de fomento são incluídos à mão. Andamento, anotações e documentos ficam só neste aparelho.</p></div></section>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -79,7 +79,7 @@ select,input,textarea{background:var(--field);border:1px solid var(--mut);border
 const ler=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()};
 const D0=await ler('https://raw.githubusercontent.com/minazp3c-dot/Radar-Ofir/main/dados.json').catch(()=>ler('dados.json'));
 const OPS=D0.itens.filter(o=>/^https:\/\//.test(o.u)&&/^[\w-]+$/.test(o.id)&&/^[A-Z]{2}$/.test(o.uf)&&'drfp'.includes(o.t));
-const T={d:'Inscrição direta',r:'Locais e regionais',f:'Editais de fomento',p:'Via produtora'},COL={d:'#ff4b2b',r:'#ffc9dc',f:'#ffffff',p:'#8fa0ff'};
+const T={d:'Inscrição direta',r:'Locais e regionais',f:'Editais de fomento',p:'Via produtora'},COL={d:'#ff0000',r:'#ffb6c1',f:'#d5d5d5',p:'#007fff'};
 const ST=['Novo','Vou atrás','Inscrito','Show fechado','Descartado'];
 const DOCS=[['cnpj','CNPJ ou MEI ativo'],['rg','RG e CPF do responsável'],['fed','Certidão de tributos federais',1],['est','Certidão estadual',1],['mun','Certidão municipal',1],['fgts','Certificado do FGTS',1],['trab','Certidão de débitos trabalhistas',1],['banco','Dados da conta do CNPJ'],['release','Release e fotos do grupo'],['prova','Matérias, cartazes e vídeos de shows'],['nota','Notas fiscais de shows anteriores'],['excl','Contrato de exclusividade, se houver empresário']];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -96,11 +96,11 @@ $('n1').textContent=live.length;$('n2').textContent=live.filter(o=>days(o)<=30).
 const C=240,rad=d=>66+126*Math.min(1,Math.log(1+Math.max(0,d))/Math.log(367)),pt=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
 const byUf=[...live].sort((a,b)=>end(a)-end(b)).slice(0,40).sort((a,b)=>a.uf.localeCompare(b.uf)||end(a)-end(b));
 const ang=i=>-Math.PI/2+.32+i*(2*Math.PI-.64)/Math.max(1,byUf.length-1);
-let s=`<ellipse cx="${C+8}" cy="${C+12}" rx="206" ry="206" fill="#13258f"/><circle cx="${C}" cy="${C}" r="206" fill="#15141b"/>`;
+let s=`<ellipse cx="${C+8}" cy="${C+12}" rx="206" ry="206" fill="#000" opacity=".35"/><circle cx="${C}" cy="${C}" r="206" fill="#15141b"/>`;
 for(let r=72;r<204;r+=5)s+=`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#2b2a35" stroke-width="1"/>`;
 s+=`<path d="M240 240L150 56A206 206 0 0 1 214 36Z" fill="#fff" opacity=".07"/><path d="M240 240L330 424A206 206 0 0 1 266 444Z" fill="#fff" opacity=".07"/>`;
 for(const [d,l] of [[7,'7 dias'],[30,'30 dias'],[120,'4 meses']]){const r=rad(d);s+=`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#85839a" stroke-dasharray="3 5"/><rect x="${C-27}" y="${C-r-9}" width="54" height="18" fill="#15141b"/><text x="${C}" y="${C-r+4.5}" text-anchor="middle" font-size="13" fill="#fff">${l}</text>`}
-s+=`<circle cx="${C}" cy="${C}" r="56" fill="#ff4b2b"/><circle cx="${C}" cy="${C}" r="50" fill="none" stroke="#15141b" stroke-width="1.5"/><text x="${C}" y="${C-14}" text-anchor="middle" font-size="25" fill="#15141b" style="font-family:Anton,Impact,sans-serif">OFIR</text><text x="${C}" y="${C+30}" text-anchor="middle" font-size="14" font-weight="700" fill="#15141b">fecha já</text><circle cx="${C}" cy="${C}" r="6" fill="#1d35c9"/>`;
+s+=`<circle cx="${C}" cy="${C}" r="56" fill="#ffd700"/><circle cx="${C}" cy="${C}" r="50" fill="none" stroke="#15141b" stroke-width="1.5"/><text x="${C}" y="${C-14}" text-anchor="middle" font-size="25" fill="#15141b" style="font-family:Anton,Impact,sans-serif">OFIR</text><text x="${C}" y="${C+30}" text-anchor="middle" font-size="14" font-weight="700" fill="#15141b">fecha já</text><circle cx="${C}" cy="${C}" r="6" fill="#0000ff"/>`;
 const ufs={};byUf.forEach((o,i)=>(ufs[o.uf]??=[]).push(ang(i)));
 for(const u in ufs){const a=ufs[u].reduce((x,y)=>x+y)/ufs[u].length,[x,y]=pt(223,a);s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${u}</text>`}
 byUf.forEach((o,i)=>{const [x,y]=pt(rad(days(o)),ang(i));s+=`<g class="blip" tabindex="0" role="button" data-go="${o.id}" aria-label="${esc(o.c)}, ${days(o)} dias"><title>${esc(o.c)} (${o.uf}): faltam ${days(o)} dias</title><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="8.5" fill="${COL[o.t]}" stroke="#15141b" stroke-width="2"/></g>`});
@@ -112,7 +112,7 @@ $('disc').addEventListener('keydown',e=>{const g=e.target.closest('[data-go]');i
 // filtros
 $('uf').innerHTML='<option value="">Todos</option>'+[...new Set(live.map(o=>o.uf))].sort().map(u=>`<option value="${u}">${u==='BR'?'Nacional':u}</option>`).join('');
 $('st').innerHTML='<option value="">Todos</option>'+ST.map(x=>`<option>${x}</option>`).join('');
-const sync=()=>{for(const k of ['q','uf','st','ord'])$(k).value=F[k];$('chips').innerHTML=[['','Todas'],...Object.entries(T)].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${F.t===k}">${l} (${live.filter(o=>!k||o.t===k).length})</button>`).join('')};
+const sync=()=>{for(const k of ['q','uf','st','ord'])$(k).value=F[k];$('chips').innerHTML=[['','Todas'],...Object.entries(T)].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${F.t===k}">${k?`<i style="display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid #141414;margin-right:8px;vertical-align:-1px;background:${COL[k]}"></i>`:''}${l} (${live.filter(o=>!k||o.t===k).length})</button>`).join('')};
 const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-/g,' ').toLowerCase(),status=o=>track[o.id]?.s||'Novo';
 function draw(){
  store.set('ofir-filtro',F);const q=norm(F.q.trim());
