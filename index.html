@@ -49,6 +49,7 @@ select,input,textarea{background:var(--field);border:1px solid var(--mut);border
 </style>
 <main class="band"><div class="in" id="lista">
 <h2>Oportunidades</h2>
+<p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button type="button" class="btn" id="vivo">Buscar agora</button><span id="quando" role="status"></span></p>
 <div class="filt"><label>Buscar<input id="q" type="search" placeholder="Cidade, DJ, hip hop, festival"></label><label>Estado<select id="uf"></select></label><label>Andamento<select id="st"></select></label><label>Ordenar<select id="ord"><option value="p">Por prazo</option><option value="v">Por valor</option></select></label></div>
 <div class="chips" id="chips"></div>
 <p id="count" role="status"></p><div id="ops"></div>
@@ -70,7 +71,7 @@ select,input,textarea{background:var(--field);border:1px solid var(--mut);border
 <li>Credenciar não garante show. A prefeitura chama conforme a agenda de eventos.</li>
 <li>Quando o edital fala em artistas locais e regionais, pergunte se aceitam gente de fora antes de juntar papel.</li>
 <li>As observações desta página vêm do resumo publicado, não da leitura completa do edital. Leia o PDF no link oficial.</li>
-</ul><p style="margin-top:18px;font-size:15px">Atualizado em <span id="quando"></span>. Fontes: <a href="https://pncp.gov.br/app/editais">Portal Nacional de Contratações Públicas</a>, <a href="https://www.brblaw.com.br/novos-editais-culturais-com-inscricoes-abertas-confira-108/">BRB Law</a> e <a href="https://rapnanet.com.br/edital-hip-hop-mato-grosso-2027/">Rap na Net</a>. Os editais de fomento são incluídos à mão. Andamento, anotações e documentos ficam só neste aparelho.</p></div></section>
+</ul><p style="margin-top:18px;font-size:15px">Fontes: <a href="https://pncp.gov.br/app/editais">Portal Nacional de Contratações Públicas</a>, <a href="https://www.brblaw.com.br/novos-editais-culturais-com-inscricoes-abertas-confira-108/">BRB Law</a> e <a href="https://rapnanet.com.br/edital-hip-hop-mato-grosso-2027/">Rap na Net</a>. A página consulta o PNCP quando é aberta. Os editais de fomento são incluídos à mão. Andamento, anotações e documentos ficam só neste aparelho.</p></div></section>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -78,18 +79,20 @@ select,input,textarea{background:var(--field);border:1px solid var(--mut);border
 // lê a cópia mais nova do repositório; se não der, a que veio com a página
 const ler=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()};
 const D0=await ler('https://raw.githubusercontent.com/minazp3c-dot/Radar-Ofir/main/dados.json').catch(()=>ler('dados.json'));
-const OPS=D0.itens.filter(o=>/^https:\/\//.test(o.u)&&/^[\w-]+$/.test(o.id)&&/^[A-Z]{2}$/.test(o.uf)&&'drfp'.includes(o.t));
+let OPS=D0.itens.filter(o=>/^https:\/\//.test(o.u)&&/^[\w-]+$/.test(o.id)&&/^[A-Z]{2}$/.test(o.uf)&&'drfp'.includes(o.t));
 const T={d:'Inscrição direta',r:'Locais e regionais',f:'Editais de fomento',p:'Via produtora'},COL={d:'#ff0000',r:'#ffb6c1',f:'#d5d5d5',p:'#007fff'};
 const ST=['Novo','Vou atrás','Inscrito','Show fechado','Descartado'];
 const DOCS=[['cnpj','CNPJ ou MEI ativo'],['rg','RG e CPF do responsável'],['fed','Certidão de tributos federais',1],['est','Certidão estadual',1],['mun','Certidão municipal',1],['fgts','Certificado do FGTS',1],['trab','Certidão de débitos trabalhistas',1],['banco','Dados da conta do CNPJ'],['release','Release e fotos do grupo'],['prova','Matérias, cartazes e vídeos de shows'],['nota','Notas fiscais de shows anteriores'],['excl','Contrato de exclusividade, se houver empresário']];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const now=Date.now(),end=o=>new Date(o.p+':00-03:00').getTime(),days=o=>Math.ceil((end(o)-now)/864e5);
-const live=OPS.filter(o=>end(o)>now),brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+let live=[];const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
 let toastT;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,3500)};
 let track=store.get('ofir-track',{}),docs=store.get('ofir-docs',{});
 const F={t:'',uf:'',st:'',ord:'p',q:'',...store.get('ofir-filtro',{})};
 
+function montar(){
+live=OPS.filter(o=>end(o)>now);
 $('n1').textContent=live.length;$('n2').textContent=live.filter(o=>days(o)<=30).length;$('n3').textContent=live.filter(o=>o.t==='d').length;
 
 // disco
@@ -105,12 +108,14 @@ const ufs={};byUf.forEach((o,i)=>(ufs[o.uf]??=[]).push(ang(i)));
 for(const u in ufs){const a=ufs[u].reduce((x,y)=>x+y)/ufs[u].length,[x,y]=pt(223,a);s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${u}</text>`}
 byUf.forEach((o,i)=>{const [x,y]=pt(rad(days(o)),ang(i));s+=`<g class="blip" tabindex="0" role="button" data-go="${o.id}" aria-label="${esc(o.c)}, ${days(o)} dias"><title>${esc(o.c)} (${o.uf}): faltam ${days(o)} dias</title><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="8.5" fill="${COL[o.t]}" stroke="#15141b" stroke-width="2"/></g>`});
 $('disc').innerHTML=s;
+$('uf').innerHTML='<option value="">Todos</option>'+[...new Set(live.map(o=>o.uf))].sort().map(u=>`<option value="${u}">${u==='BR'?'Nacional':u}</option>`).join('');
+}
+montar();
 const go=id=>{Object.assign(F,{t:'',uf:'',st:'',q:''});sync();draw();document.querySelectorAll('.op.on').forEach(e=>e.classList.remove('on'));const e=$('op-'+id);e.classList.add('on');e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('disc').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 $('disc').addEventListener('keydown',e=>{const g=e.target.closest('[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.go)}});
 
 // filtros
-$('uf').innerHTML='<option value="">Todos</option>'+[...new Set(live.map(o=>o.uf))].sort().map(u=>`<option value="${u}">${u==='BR'?'Nacional':u}</option>`).join('');
 $('st').innerHTML='<option value="">Todos</option>'+ST.map(x=>`<option>${x}</option>`).join('');
 const sync=()=>{for(const k of ['q','uf','st','ord'])$(k).value=F[k];$('chips').innerHTML=[['','Todas'],...Object.entries(T)].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${F.t===k}">${k?`<i style="display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid #141414;margin-right:8px;vertical-align:-1px;background:${COL[k]}"></i>`:''}${l} (${live.filter(o=>!k||o.t===k).length})</button>`).join('')};
 const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-/g,' ').toLowerCase(),status=o=>track[o.id]?.s||'Novo';
@@ -148,7 +153,45 @@ const setD=(id,k,v)=>{docs[id]={ok:false,v:'',...docs[id],[k]:v};push('documento
 $('docs').addEventListener('change',e=>{const t=e.target;if(t.dataset.d)setD(t.dataset.d,'ok',t.checked);if(t.dataset.v)setD(t.dataset.v,'v',t.value)});
 
 sync();draw();dsum();
-$('quando').textContent=new Date(D0.atualizado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
+
+// busca ao vivo no PNCP, feita pelo navegador de quem abre a página (mesmas regras do buscar.py)
+const BUSCAS=['credenciamento artistas shows musicais','apresentação artística show musical','contratação bandas DJs','hip hop','festival de música','grupos musicais eventos culturais'];
+const SERVE=/\b(shows? (music|artist|de|para|em)|apresentac\w+ (music|artist)|artistas?|bandas? (music|e|de|,)|bandas,|grupos? music|djs?|hip ?hop|rap|trap|discotecagem|festival de musica)/;
+const NAO=/instrumentos? music|banda larga|pirotecn|fogos de artificio|artes? marcia|material (didatico|escolar)|uniforme/;
+const REG=/(artist|banda|grupo|music|talento|reconhecimento)[^.;]{0,60}\b(loca(l|is)|regiona(l|is))\b/;
+const plano=x=>norm(String(x??'')).replace(/\s+/g,' ').trim();
+const titulo=x=>{let t=String(x??'').replace(/^\s*(\[[^\]]*\]\s*-?\s*)+/,'').trim();if((t.match(/\p{Lu}/gu)||[]).length>(t.match(/\p{Ll}/gu)||[]).length)t=t.toLowerCase();t=t.slice(0,1).toUpperCase()+t.slice(1);return t.length<=170?t:t.slice(0,170).replace(/\s\S*$/,'')+'...'};
+const nome=x=>String(x??'').toLowerCase().replace(/(^|[\s-])\p{L}/gu,m=>m.toUpperCase()).replace(/ (De|Do|Da|Dos|Das|E)(?= )/g,m=>m.toLowerCase());
+function converter(x){
+ const m=/^\/compras\/(\d{14})\/(\d{4})\/(\d+)$/.exec(x.item_url||''),p=String(x.data_fim_vigencia||'').slice(0,16);
+ if(!m||!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(p)||x.cancelado||!String(x.situacao_nome||'').startsWith('Divulgada'))return null;
+ const d=plano(x.description),c=String(x.municipio_nome||'');if(!SERVE.test(d)||NAO.test(d))return null;
+ let t='p',w='Disputa por proposta, em geral feita para produtoras. A OFIR pode oferecer o show a quem for concorrer.';
+ if(plano(x.modalidade_licitacao_nome).includes('credenciamento')){
+  const daqui=c&&new RegExp('artist(?:(?!event|festiv)[^.;]){0,60}\\bde '+plano(c).replace(/[^\w ]/g,'.')+'\\b').test(d);
+  t=REG.test(d)||daqui?'r':'d';
+  w=t==='r'?'O resumo fala em artistas locais ou regionais. Pergunte se aceitam gente de fora.':'O resumo não limita a artistas da região. Confirme no edital.';
+  if(/pessoas? juridicas?/.test(d)&&!d.includes('fisica'))w+=' Parece aceitar só quem tem CNPJ.'}
+ const v=+x.valor_total_estimado;
+ return {id:m.slice(1).join('-'),c,uf:/^[A-Z]{2}$/.test(x.uf)?x.uf:'BR',t,n:titulo(x.description),o:nome(x.orgao_nome)+', '+String(x.title||'edital'),v:v>0?v:null,p,w,u:'https://pncp.gov.br/app/editais/'+m.slice(1).join('/')}}
+async function vivo(forcar){
+ const cache=store.get('ofir-pncp',null);let L,quando,falhas=0;$('vivo').disabled=true;
+ if(!forcar&&cache&&Date.now()-cache.q<3*36e5){L=cache.L;quando=cache.q}
+ else{$('quando').textContent='Buscando no PNCP...';const A=new Map();
+  for(const q of BUSCAS){try{const r=await fetch('https://pncp.gov.br/api/search/?'+new URLSearchParams({q,tipos_documento:'edital',ordenacao:'-data',pagina:1,tam_pagina:50,status:'recebendo_proposta'}),{signal:AbortSignal.timeout(40000)});if(!r.ok)throw Error(r.status);for(const x of (await r.json()).items){const o=converter(x);if(o)A.set(o.id,o)}}catch{falhas++}}
+  L=[...A.values()];quando=Date.now();if(!falhas)store.set('ofir-pncp',{q:quando,L})}
+ $('vivo').disabled=false;
+ if(falhas===BUSCAS.length){$('quando').textContent='O PNCP não respondeu agora. Mostrando a lista salva.';return}
+ const base=D0.itens.filter(o=>OPS.some(x=>x.id===o.id)||o.manual),ids=new Map(L.map(o=>[o.id,o]));
+ const fixos=base.map(o=>ids.has(o.id)&&!o.manual?{...o,p:ids.get(o.id).p,v:ids.get(o.id).v??o.v}:o);
+ const visto=new Set(),chave=o=>o.id.slice(0,14)+plano(o.n).slice(0,80),jaTem=new Set(base.map(o=>o.id));
+ // o mesmo órgão às vezes publica o mesmo edital duas vezes
+ const pares=new Set(fixos.map(o=>o.id.slice(0,14)+'|'+o.p));
+ OPS=[...fixos,...L.filter(o=>!jaTem.has(o.id)&&!pares.has(o.id.slice(0,14)+'|'+o.p)&&!visto.has(chave(o))&&visto.add(chave(o)))];
+ montar();sync();if(!document.activeElement?.closest?.('.op'))draw();
+ $('quando').textContent='PNCP consultado em '+new Date(quando).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+(falhas?', com parte das buscas sem resposta.':'.')}
+$('vivo').addEventListener('click',()=>vivo(true));
+await vivo().catch(()=>{$('vivo').disabled=false;$('quando').textContent='Não consegui consultar o PNCP. Mostrando a lista salva.'});
 })().catch(()=>{document.getElementById('count').textContent='Não consegui carregar a lista. Recarregue a página.'});
 </script>
 </body></html>
