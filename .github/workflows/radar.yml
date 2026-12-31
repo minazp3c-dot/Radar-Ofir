@@ -1,7 +1,6 @@
 name: Atualizar radar
 on:
-  schedule:
-    - cron: "23 9 * * *" # 6h23 em Brasília
+  # Sem horário marcado: o PNCP não responde às conexões que vêm do GitHub (testado em 30/12/2026).
   workflow_dispatch:
 permissions:
   contents: write

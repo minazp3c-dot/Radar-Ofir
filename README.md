@@ -3,7 +3,7 @@
 Editais, credenciamentos e licitações de show para a OFIR REC.
 
 - `buscar.py` consulta o PNCP e atualiza `dados.json`.
-- `.github/workflows/radar.yml` roda a busca todo dia às 6h23 e abre uma issue quando há novidade ou prazo perto. O GitHub manda a issue por e-mail.
+- `.github/workflows/radar.yml` roda a busca quando acionado. Hoje falha, porque o PNCP não responde às conexões que vêm do GitHub; por isso o horário diário está desligado.
 - `index.html` é a página do radar.
 
 Para rodar na hora: **Actions > Atualizar radar > Run workflow**.
